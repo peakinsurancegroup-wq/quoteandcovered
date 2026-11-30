@@ -26,7 +26,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
-  <link rel="preload" as="image" href="images/geico-local-office.png">
+  <link rel="preload" as="image" href="images/geico-local-office-gecko.png">
   <link rel="preload" as="image" href="images/gecko.png">
 
   <!-- Google Analytics (GA4 G-VT62RWZ9LK). The only tracking on this page. -->
@@ -58,9 +58,9 @@
 
     /* header */
     .top{background:var(--white);border-bottom:1px solid var(--line);position:sticky;top:0;z-index:5}
-    .top .wrap{display:flex;align-items:center;justify-content:space-between;gap:16px;min-height:72px}
+    .top .wrap{display:flex;align-items:center;justify-content:space-between;gap:16px;min-height:88px}
     .brand{display:flex;align-items:center;gap:14px;text-decoration:none;color:var(--ink)}
-    .brand img{height:46px;width:auto}
+    .brand img{height:72px;width:auto}
     .brand .who{border-left:1px solid var(--line);padding-left:14px;line-height:1.25}
     .brand .who strong{display:block;font-size:15px;font-weight:700}
     .brand .who span{font-size:13px;color:var(--muted)}
@@ -208,7 +208,8 @@
     @media (max-width:640px){
       .hero{padding:12px 0 44px}
       .gecko-peek{width:140px;margin-bottom:-24px}
-      .top .wrap{justify-content:center;min-height:60px}
+      .top .wrap{justify-content:center;min-height:80px}
+      .brand img{height:68px}
       .pill{display:none}
       .hero-stack .quote-card{padding:26px 18px 20px}
       .hero-stack .zip-form input{font-size:20px;padding:16px}
@@ -232,7 +233,7 @@
 <header class="top">
   <div class="wrap">
     <a class="brand" href="/" aria-label="John Sanchez, GEICO Local Office">
-      <img src="images/geico-local-office.png" alt="GEICO Local Office" width="147" height="46">
+      <img src="images/geico-local-office-gecko.png" alt="GEICO Local Office" width="404" height="206">
       <div class="who"><strong>John Sanchez</strong><span>Your local agent</span></div>
     </a>
     <a class="pill" href="#top">Get a quote →</a>
@@ -274,7 +275,6 @@
 
       <div class="hero-copy">
         <h1>GEICO auto insurance. A local agent.<br><span class="lime">Quote and covered in minutes.</span></h1>
-        <p class="lead">Enter your ZIP code to get a real GEICO quote. A few minutes, no obligation, and a local office you can call if you want a real person.</p>
       </div>
     </div>
     <div class="wrap">
