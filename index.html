@@ -29,7 +29,7 @@
   <link rel="preload" as="image" href="images/geico-local-office-gecko.png">
   <link rel="preload" as="image" href="images/gecko.png">
 
-  <!-- Google Analytics (GA4 G-VT62RWZ9LK). The only tracking on this page. -->
+  <!-- Tracking on this page: Google Analytics (GA4 G-VT62RWZ9LK) and the Microsoft Advertising tag below. Nothing else. -->
   <script async src="https://www.googletagmanager.com/gtag/js?id=G-VT62RWZ9LK"></script>
   <script>
     window.dataLayer = window.dataLayer || [];
@@ -38,6 +38,14 @@
     gtag('consent', 'default', { ad_storage: 'denied', ad_user_data: 'denied', ad_personalization: 'denied', analytics_storage: 'granted' });
     gtag('js', new Date());
     gtag('config', 'G-VT62RWZ9LK', { allow_google_signals: false, allow_ad_personalization_signals: false });
+  </script>
+
+  <!-- Microsoft Advertising (Bing) UET tag 97296702, named "geicojohn.com" in the Peak Insurance Group account.
+       Skipped when the browser sends a Global Privacy Control opt-out signal. -->
+  <script>
+    if (!navigator.globalPrivacyControl) {
+      (function(w,d,t,r,u){var f,n,i;w[u]=w[u]||[],f=function(){var o={ti:"97296702"};o.q=w[u],w[u]=new UET(o),w[u].push("pageLoad")},n=d.createElement(t),n.src=r,n.async=1,n.onload=n.onreadystatechange=function(){var s=this.readyState;s&&s!=="loaded"&&s!=="complete"||(f(),n.onload=n.onreadystatechange=null)},i=d.getElementsByTagName(t)[0],i.parentNode.insertBefore(n,i)})(window,document,"script","https://bat.bing.com/bat.js","uetq");
+    }
   </script>
 
   <style>
@@ -399,7 +407,17 @@
     + '&POL_gfrPicture=john-sanchez.jpg'
     + '&GENINFO_currentPageName=entry';
 
-  // Analytics events go to GA4 only.
+  // Microsoft Advertising: count a quote start. The event name must stay "quote_start";
+  // it is what the "Quote start (geicojohn.com)" conversion goal matches.
+  function bingQuoteStart() {
+    try {
+      if (navigator.globalPrivacyControl) return;
+      window.uetq = window.uetq || [];
+      window.uetq.push('event', 'quote_start', {});
+    } catch (e) {}
+  }
+
+  // Google Analytics events.
   function track(eventName, params, done) {
     var finished = false;
     function finish(){ if (finished) return; finished = true; if (done) done(); }
@@ -426,7 +444,12 @@
       var btn = form.querySelector('button');
       if (btn) { btn.disabled = true; btn.textContent = 'Opening your GEICO quote…'; }
       var url = GEICO_QUOTE_URL.replace('{ZIP}', encodeURIComponent(zip));
-      track('generate_lead', { lead_source: 'zip_quote', value: 1.0, currency: 'USD' }, function () { window.location.href = url; });
+      var started = Date.now();
+      bingQuoteStart();
+      track('generate_lead', { lead_source: 'zip_quote', value: 1.0, currency: 'USD' }, function () {
+        // Give both signals a moment to leave the browser; total wait stays under the 600 ms cap in track().
+        setTimeout(function () { window.location.href = url; }, Math.max(0, 300 - (Date.now() - started)));
+      });
     });
   });
 
