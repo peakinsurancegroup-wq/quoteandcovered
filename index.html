@@ -34,6 +34,8 @@
   <script>
     window.dataLayer = window.dataLayer || [];
     function gtag(){dataLayer.push(arguments);}
+    // Analytics only: every advertising use is denied, so nothing is sent to Google's ad system.
+    gtag('consent', 'default', { ad_storage: 'denied', ad_user_data: 'denied', ad_personalization: 'denied', analytics_storage: 'granted' });
     gtag('js', new Date());
     gtag('config', 'G-VT62RWZ9LK', { allow_google_signals: false, allow_ad_personalization_signals: false });
   </script>
