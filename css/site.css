@@ -111,4 +111,6 @@ footer a{color:var(--muted)}
   .list .cards{grid-template-columns:1fr}
   .author{flex-direction:column}
   .post .inline-cta{flex-direction:column;align-items:flex-start}
+  .post table{font-size:14px}
+  .post th,.post td{padding:10px 9px}
 }
