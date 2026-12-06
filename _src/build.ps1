@@ -22,7 +22,7 @@ function Expand-Template([string]$text, [hashtable]$map) {
   return $text
 }
 function ConvertTo-Attr([string]$s) { return $s.Replace('&', '&amp;').Replace('"', '&quot;').Replace('<', '&lt;') }
-function ConvertTo-JsonText([string]$s) { return $s.Replace('\', '\\').Replace('"', '\"') }
+function ConvertTo-JsonText([string]$s) { return $s.Replace('&amp;', '&').Replace('\', '\\').Replace('"', '\"') }
 
 $head   = Read-Text (Join-Path $src 'partials\head.html')
 $header = Read-Text (Join-Path $src 'partials\header.html')
@@ -97,6 +97,51 @@ if (Test-Path (Join-Path $src 'pages')) {
     $pages += $url
     Write-Output "built $($m.path)/"
   }
+}
+
+# ---- product pages (_src\products\*.html) and the /insurance/ hub
+# keys: slug, order, name, h1, title, description, lede, cta (quote or contact), product (name the contact form preselects), ctaline, card
+$products = @()
+if (Test-Path (Join-Path $src 'products')) {
+  $prodT = Read-Text (Join-Path $src 'product.html')
+  $hubT  = Read-Text (Join-Path $src 'insurance-index.html')
+  foreach ($f in Get-ChildItem (Join-Path $src 'products') -Filter *.html) {
+    $raw = (Read-Text $f.FullName).Replace("`r`n", "`n")
+    $cut = $raw.IndexOf("`n---`n")
+    if ($cut -lt 0) { throw "No --- line in $($f.Name)" }
+    $m = @{}
+    foreach ($line in $raw.Substring(0, $cut).Split("`n")) {
+      $i = $line.IndexOf(':')
+      if ($i -gt 0) { $m[$line.Substring(0, $i).Trim()] = $line.Substring($i + 1).Trim() }
+    }
+    foreach ($need in 'slug','order','name','h1','title','description','lede','cta','product','ctaline','card') { if (-not $m.ContainsKey($need)) { throw "$($f.Name) is missing '$need'" } }
+    $m['body'] = $raw.Substring($cut + 5).TrimEnd()
+    $m['url']  = "$site/insurance/$($m.slug)/"
+    if ($m.cta -eq 'quote') { $m['button'] = '<a class="btn lime" href="/#top">Start my quote &rarr;</a>' }
+    else { $m['button'] = '<a class="btn lime" href="/contact/?product=' + [uri]::EscapeDataString($m.product) + '">Request a quote &rarr;</a>' }
+    $products += ,$m
+  }
+  $products = @($products | Sort-Object { [int]$_.order })
+  foreach ($p in $products) {
+    $json = '{"@context":"https://schema.org","@graph":[{"@type":"WebPage","name":"' + (ConvertTo-JsonText $p.title) + '","description":"' + (ConvertTo-JsonText $p.description) + '","url":"' + $p.url + '"},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Home","item":"' + $site + '/"},{"@type":"ListItem","position":2,"name":"Insurance","item":"' + $site + '/insurance/"},{"@type":"ListItem","position":3,"name":"' + (ConvertTo-JsonText $p.name) + '","item":"' + $p.url + '"}]}]}'
+    $h = Expand-Template $head @{ title = (ConvertTo-Attr $p.title); description = (ConvertTo-Attr $p.description); canonical = $p.url; ogtype = 'website'; jsonld = $json }
+    $others = (@($products | Where-Object { $_.slug -ne $p.slug } | ForEach-Object { '        <a class="chip" href="/insurance/' + $_.slug + '/">' + $_.name + '</a>' }) -join "`n")
+    $page = Expand-Template $prodT @{ head = $h.TrimEnd(); header = $header.TrimEnd(); footer = $footer.TrimEnd(); name = $p.name; h1 = $p.h1; lede = $p.lede; button = $p.button; ctaline = $p.ctaline; body = $p.body; others = $others }
+    Write-Text (Join-Path (Join-Path $root "insurance\$($p.slug)") 'index.html') $page
+    $pages += $p.url
+    Write-Output "built insurance/$($p.slug)/"
+  }
+  $hTitle = 'Insurance We Offer | John Sanchez - GEICO Insurance Agent'
+  $hDesc  = 'Auto, home, renters, condo, motorcycle, RV, boat, umbrella and more from the GEICO Local Office of John Sanchez. See what each policy covers.'
+  $n = 0; $li = @()
+  foreach ($p in $products) { $n++; $li += '{"@type":"ListItem","position":' + $n + ',"url":"' + $p.url + '","name":"' + (ConvertTo-JsonText $p.name) + '"}' }
+  $json = '{"@context":"https://schema.org","@graph":[{"@type":"CollectionPage","name":"' + $hTitle + '","url":"' + $site + '/insurance/"},{"@type":"ItemList","itemListElement":[' + ($li -join ',') + ']},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Home","item":"' + $site + '/"},{"@type":"ListItem","position":2,"name":"Insurance","item":"' + $site + '/insurance/"}]}]}'
+  $h = Expand-Template $head @{ title = (ConvertTo-Attr $hTitle); description = (ConvertTo-Attr $hDesc); canonical = "$site/insurance/"; ogtype = 'website'; jsonld = $json }
+  $cards = (@($products | ForEach-Object { '        <a class="card" href="/insurance/' + $_.slug + '/"><b>' + $_.name + '</b><span class="d">' + $_.card + '</span><span class="go">See coverage &rarr;</span></a>' }) -join "`n")
+  $page = Expand-Template $hubT @{ head = $h.TrimEnd(); header = $header.TrimEnd(); footer = $footer.TrimEnd(); cards = $cards }
+  Write-Text (Join-Path $root 'insurance\index.html') $page
+  $pages = @("$site/insurance/") + $pages
+  Write-Output 'built insurance/'
 }
 
 # ---- the Articles page

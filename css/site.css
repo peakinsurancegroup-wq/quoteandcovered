@@ -136,3 +136,25 @@ footer a{color:var(--muted)}
 .cinfo p{margin-bottom:18px;line-height:1.55}
 .cinfo p strong{display:block;font-size:12px;text-transform:uppercase;letter-spacing:.14em;color:var(--muted);margin-bottom:4px}
 @media (max-width:800px){ .contact-grid{grid-template-columns:1fr;gap:28px} }
+
+/* product pages and the /insurance/ hub */
+.band-cta{margin-top:24px}
+.band-cta .btn{font-size:17px;padding:14px 26px}
+.cov{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin:0 0 24px}
+.cov div{background:var(--off);border:1px solid var(--line);border-radius:14px;padding:18px 20px;font-size:16px;line-height:1.55}
+.cov b{display:block;font-size:17px;margin-bottom:4px;color:var(--blue)}
+.post .fineprint{font-size:13.5px;color:var(--muted);line-height:1.5;margin-top:8px}
+.chips{display:flex;flex-wrap:wrap;gap:10px}
+.chip{display:inline-block;padding:10px 16px;border:1px solid var(--line);border-radius:999px;background:var(--white);color:var(--ink);font-weight:700;font-size:15px;text-decoration:none}
+.chip:hover{border-color:var(--blue);color:var(--blue)}
+.list .cards.three{grid-template-columns:repeat(3,1fr)}
+@media (max-width:900px){ .list .cards.three{grid-template-columns:1fr 1fr} }
+@media (max-width:640px){
+  .cov{grid-template-columns:1fr}
+  .list .cards.three{grid-template-columns:1fr}
+  .nav{gap:11px}
+  .nav a.link{font-size:14px}
+  .nav .hide-s{display:none}
+  .brand img{height:56px}
+  .pill{padding:8px 12px;font-size:13.5px}
+}

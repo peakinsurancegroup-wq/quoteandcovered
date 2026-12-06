@@ -1,0 +1,40 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+{{head}}
+</head>
+<body>
+
+{{header}}
+<main>
+  <section class="band">
+    <div class="narrow">
+      <p class="crumbs"><a href="/">Home</a> › <a href="/insurance/">Insurance</a> › {{name}}</p>
+      <h1>{{h1}}</h1>
+      <p class="lede">{{lede}}</p>
+      <p class="band-cta">{{button}}</p>
+    </div>
+  </section>
+
+  <article class="post narrow">
+{{body}}
+    <div class="inline-cta">
+      <p>{{ctaline}}</p>
+      {{button}}
+    </div>
+    <p class="fineprint">This page is a general description of coverage. What a policy covers depends on its terms, limits and exclusions, and coverage and discounts vary by state.</p>
+  </article>
+
+  <section class="more">
+    <div class="wrap">
+      <h2>More coverage from our office</h2>
+      <div class="chips">
+{{others}}
+      </div>
+    </div>
+  </section>
+</main>
+
+{{footer}}
+</body>
+</html>
