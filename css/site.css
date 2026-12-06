@@ -114,3 +114,25 @@ footer a{color:var(--muted)}
   .post table{font-size:14px}
   .post th,.post td{padding:10px 9px}
 }
+
+/* contact page */
+.contact{padding:48px 0 60px}
+.contact-grid{display:grid;grid-template-columns:minmax(0,1.25fr) minmax(0,1fr);gap:40px;align-items:start}
+.contact h2{font-size:clamp(22px,2.6vw,28px);font-weight:800;letter-spacing:-.01em;margin-bottom:10px}
+.contact .hint{color:var(--muted);margin-bottom:20px}
+.cform{display:grid;gap:8px}
+.cform label{font-weight:700;font-size:15px;margin-top:10px}
+.cform label span{font-weight:500;color:var(--muted)}
+.cform input,.cform select,.cform textarea{width:100%;font:inherit;font-size:17px;padding:13px 14px;border:2px solid var(--line);border-radius:12px;background:var(--white);color:var(--ink)}
+.cform input:focus,.cform select:focus,.cform textarea:focus{outline:none;border-color:var(--blue);box-shadow:0 0 0 4px rgba(20,73,149,.18)}
+.cform button{margin-top:16px;font:inherit;font-size:17px;font-weight:800;padding:15px 24px;border:0;border-radius:12px;background:var(--blue);color:var(--white);cursor:pointer}
+.cform button:hover{background:var(--blue-mid)}
+.cform .fine{font-size:13px;color:var(--muted);margin-top:6px}
+.cerr{display:none;color:#b00020;font-size:14px;margin-top:8px}
+.cdone{display:none;margin-top:18px;background:var(--tint);border-radius:var(--radius);padding:18px 20px}
+.cdone p{margin-top:6px;color:var(--ink);font-size:15.5px}
+.cinfo{background:var(--off);border:1px solid var(--line);border-radius:var(--radius);padding:26px 26px 10px}
+.cinfo h2{font-size:20px;margin-bottom:16px}
+.cinfo p{margin-bottom:18px;line-height:1.55}
+.cinfo p strong{display:block;font-size:12px;text-transform:uppercase;letter-spacing:.14em;color:var(--muted);margin-bottom:4px}
+@media (max-width:800px){ .contact-grid{grid-template-columns:1fr;gap:28px} }

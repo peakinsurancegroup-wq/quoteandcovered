@@ -75,6 +75,30 @@ foreach ($p in $posts) {
   Write-Output "built blog/$($p.slug)/"
 }
 
+# ---- stand-alone pages (_srcpages*.html): path, title, description, crumb, schema, then --- and the HTML for <main>
+$pages = @()
+if (Test-Path (Join-Path $src 'pages')) {
+  $pageT = Read-Text (Join-Path $src 'page.html')
+  foreach ($f in Get-ChildItem (Join-Path $src 'pages') -Filter *.html) {
+    $raw = (Read-Text $f.FullName).Replace("`r`n", "`n")
+    $cut = $raw.IndexOf("`n---`n")
+    if ($cut -lt 0) { throw "No --- line in $($f.Name)" }
+    $m = @{}
+    foreach ($line in $raw.Substring(0, $cut).Split("`n")) {
+      $i = $line.IndexOf(':')
+      if ($i -gt 0) { $m[$line.Substring(0, $i).Trim()] = $line.Substring($i + 1).Trim() }
+    }
+    foreach ($need in 'path','title','description','crumb','schema') { if (-not $m.ContainsKey($need)) { throw "$($f.Name) is missing '$need'" } }
+    $url = "$site/$($m.path)/"
+    $json = '{"@context":"https://schema.org","@graph":[{"@type":"' + $m.schema + '","name":"' + (ConvertTo-JsonText $m.title) + '","url":"' + $url + '"},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Home","item":"' + $site + '/"},{"@type":"ListItem","position":2,"name":"' + (ConvertTo-JsonText $m.crumb) + '","item":"' + $url + '"}]}]}'
+    $h = Expand-Template $head @{ title = (ConvertTo-Attr $m.title); description = (ConvertTo-Attr $m.description); canonical = $url; ogtype = 'website'; jsonld = $json }
+    $page = Expand-Template $pageT @{ head = $h.TrimEnd(); header = $header.TrimEnd(); footer = $footer.TrimEnd(); body = $raw.Substring($cut + 5).TrimEnd() }
+    Write-Text (Join-Path (Join-Path $root $m.path) 'index.html') $page
+    $pages += $url
+    Write-Output "built $($m.path)/"
+  }
+}
+
 # ---- the Articles page
 $iTitle = 'GEICO Insurance Articles | John Sanchez, GEICO Local Office'
 $iDesc  = 'Plain answers about GEICO insurance from a local GEICO agent: ratings, discounts in Colorado, and how GEICO compares.'
@@ -91,6 +115,7 @@ $latest = ($posts | ForEach-Object { $_.updated } | Sort-Object | Select-Object 
 $sm = @('<?xml version="1.0" encoding="UTF-8"?>', '<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">')
 $sm += "  <url><loc>$site/</loc><lastmod>$latest</lastmod></url>"
 $sm += "  <url><loc>$site/blog/</loc><lastmod>$latest</lastmod></url>"
+foreach ($u in $pages) { $sm += "  <url><loc>$u</loc><lastmod>$latest</lastmod></url>" }
 foreach ($p in $posts) { $sm += "  <url><loc>$($p.url)</loc><lastmod>$($p.updated)</lastmod></url>" }
 $sm += '</urlset>'
 Write-Text (Join-Path $root 'sitemap.xml') (($sm -join "`n") + "`n")
