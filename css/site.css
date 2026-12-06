@@ -15,7 +15,7 @@ a{color:var(--blue)}
 /* header (matches the homepage) */
 .top{background:var(--white);border-bottom:1px solid var(--line);position:sticky;top:0;z-index:5}
 .top .wrap{display:flex;align-items:center;justify-content:space-between;gap:16px;min-height:88px}
-.brand{display:flex;align-items:center;gap:14px;text-decoration:none;color:var(--ink)}
+.brand{display:flex;align-items:center;gap:14px;text-decoration:none;color:var(--ink);flex:none}
 .brand img{height:72px;width:auto}
 .brand .who{border-left:1px solid var(--line);padding-left:14px;line-height:1.25}
 .brand .who strong{display:block;font-size:15px;font-weight:700}
@@ -25,6 +25,7 @@ a{color:var(--blue)}
 .nav a.link:hover{color:var(--blue)}
 .pill{display:inline-flex;align-items:center;gap:8px;padding:10px 18px;border:2px solid var(--blue);border-radius:999px;color:var(--white);font-weight:800;text-decoration:none;white-space:nowrap;font-size:15px;background:var(--blue)}
 .pill:hover{background:var(--blue-mid);border-color:var(--blue-mid)}
+.s-only{display:none}
 
 /* blue band at the top of every article page */
 .band{background:linear-gradient(165deg,var(--blue-bright) 0%,var(--blue) 55%,var(--navy) 100%);color:var(--white);padding:40px 0 46px}
@@ -154,7 +155,8 @@ footer a{color:var(--muted)}
   .list .cards.three{grid-template-columns:1fr}
   .nav{gap:11px}
   .nav a.link{font-size:14px}
-  .nav .hide-s{display:none}
+  .hide-s{display:none}
+  .s-only{display:inline}
   .brand img{height:56px}
   .pill{padding:8px 12px;font-size:13.5px}
 }
