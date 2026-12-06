@@ -153,7 +153,8 @@ footer a{color:var(--muted)}
 @media (max-width:640px){
   .cov{grid-template-columns:1fr}
   .list .cards.three{grid-template-columns:1fr}
-  .nav{gap:11px}
+  .top .wrap{gap:8px}
+  .nav{gap:9px}
   .nav a.link{font-size:14px}
   .hide-s{display:none}
   .s-only{display:inline}
