@@ -248,6 +248,16 @@
       .pill span{display:none}
       .quote-card{padding:22px 18px 18px}
     }
+    /* Partner logo scroll (between the hero and the bio) */
+    .partners{padding:26px 0 28px;background:var(--white);overflow:hidden;border-bottom:1px solid var(--line)}
+    .partners .kicker{text-align:center;margin-bottom:14px;color:var(--muted)}
+    .partners-track{display:flex;width:max-content;animation:partners-scroll 40s linear infinite}
+    .partners-set{display:flex;align-items:center;gap:56px;padding-right:56px}
+    .partners-set img{height:52px;width:auto;object-fit:contain;opacity:.6;filter:grayscale(100%);transition:opacity .3s,filter .3s}
+    .partners-set img:hover{opacity:1;filter:none}
+    @keyframes partners-scroll{to{transform:translateX(-50%)}}
+    @media (max-width:640px){.partners{padding:20px 0 22px}.partners-set{gap:34px;padding-right:34px}.partners-set img{height:36px}}
+    @media (prefers-reduced-motion:reduce){.partners-track{animation:none;width:auto;justify-content:center}.partners-set{flex-wrap:wrap;justify-content:center;gap:22px 34px;padding:0 20px}.partners-set:last-child{display:none}}
   </style>
 </head>
 <body>
@@ -301,6 +311,39 @@
     </div>
     <div class="wrap">
       <p class="disclosure">Independently owned and operated by Peak Insurance Group LLC</p>
+    </div>
+  </section>
+
+  <!-- Partner company logos: a continuous scroll, two identical sets so the loop is seamless (John, 2026-12-07) -->
+  <section class="partners" aria-label="Companies we work with">
+    <p class="kicker">Companies we work with</p>
+    <div class="partners-track">
+      <div class="partners-set">
+        <img src="images/partners/geico.png" alt="GEICO" width="268" height="80">
+        <img src="images/partners/travelers.png" alt="Travelers" width="268" height="80">
+        <img src="images/partners/homesite.png" alt="Homesite" width="334" height="80">
+        <img src="images/partners/assurant.png" alt="Assurant" width="275" height="80">
+        <img src="images/partners/american-modern.png" alt="American Modern" width="234" height="80">
+        <img src="images/partners/foremost.png" alt="Foremost" width="244" height="80">
+        <img src="images/partners/jewelers-mutual.png" alt="Jewelers Mutual" width="201" height="80">
+        <img src="images/partners/liberty-mutual.png" alt="Liberty Mutual" width="254" height="80">
+        <img src="images/partners/rli.png" alt="RLI" width="146" height="80">
+        <img src="images/partners/biberk.png" alt="biBerk" width="160" height="80">
+        <img src="images/partners/hippo.png" alt="Hippo" width="169" height="80">
+      </div>
+      <div class="partners-set" aria-hidden="true">
+        <img src="images/partners/geico.png" alt="" width="268" height="80">
+        <img src="images/partners/travelers.png" alt="" width="268" height="80">
+        <img src="images/partners/homesite.png" alt="" width="334" height="80">
+        <img src="images/partners/assurant.png" alt="" width="275" height="80">
+        <img src="images/partners/american-modern.png" alt="" width="234" height="80">
+        <img src="images/partners/foremost.png" alt="" width="244" height="80">
+        <img src="images/partners/jewelers-mutual.png" alt="" width="201" height="80">
+        <img src="images/partners/liberty-mutual.png" alt="" width="254" height="80">
+        <img src="images/partners/rli.png" alt="" width="146" height="80">
+        <img src="images/partners/biberk.png" alt="" width="160" height="80">
+        <img src="images/partners/hippo.png" alt="" width="169" height="80">
+      </div>
     </div>
   </section>
 
