@@ -27,6 +27,7 @@ function ConvertTo-JsonText([string]$s) { return $s.Replace('&amp;', '&').Replac
 $head   = Read-Text (Join-Path $src 'partials\head.html')
 $header = Read-Text (Join-Path $src 'partials\header.html')
 $footer = Read-Text (Join-Path $src 'partials\footer.html')
+$partners = Read-Text (Join-Path $src 'partials\partners.html')
 $postT  = Read-Text (Join-Path $src 'post.html')
 $indexT = Read-Text (Join-Path $src 'blog-index.html')
 
@@ -126,7 +127,7 @@ if (Test-Path (Join-Path $src 'products')) {
     $json = '{"@context":"https://schema.org","@graph":[{"@type":"WebPage","name":"' + (ConvertTo-JsonText $p.title) + '","description":"' + (ConvertTo-JsonText $p.description) + '","url":"' + $p.url + '"},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Home","item":"' + $site + '/"},{"@type":"ListItem","position":2,"name":"Insurance","item":"' + $site + '/insurance/"},{"@type":"ListItem","position":3,"name":"' + (ConvertTo-JsonText $p.name) + '","item":"' + $p.url + '"}]}]}'
     $h = Expand-Template $head @{ title = (ConvertTo-Attr $p.title); description = (ConvertTo-Attr $p.description); canonical = $p.url; ogtype = 'website'; jsonld = $json }
     $others = (@($products | Where-Object { $_.slug -ne $p.slug } | ForEach-Object { '        <a class="chip" href="/insurance/' + $_.slug + '/">' + $_.name + '</a>' }) -join "`n")
-    $page = Expand-Template $prodT @{ head = $h.TrimEnd(); header = $header.TrimEnd(); footer = $footer.TrimEnd(); name = $p.name; h1 = $p.h1; lede = $p.lede; button = $p.button; ctaline = $p.ctaline; body = $p.body; others = $others }
+    $page = Expand-Template $prodT @{ head = $h.TrimEnd(); header = $header.TrimEnd(); footer = $footer.TrimEnd(); partners = $partners.TrimEnd(); name = $p.name; h1 = $p.h1; lede = $p.lede; button = $p.button; ctaline = $p.ctaline; body = $p.body; others = $others }
     Write-Text (Join-Path (Join-Path $root "insurance\$($p.slug)") 'index.html') $page
     $pages += $p.url
     Write-Output "built insurance/$($p.slug)/"
@@ -138,7 +139,7 @@ if (Test-Path (Join-Path $src 'products')) {
   $json = '{"@context":"https://schema.org","@graph":[{"@type":"CollectionPage","name":"' + $hTitle + '","url":"' + $site + '/insurance/"},{"@type":"ItemList","itemListElement":[' + ($li -join ',') + ']},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Home","item":"' + $site + '/"},{"@type":"ListItem","position":2,"name":"Insurance","item":"' + $site + '/insurance/"}]}]}'
   $h = Expand-Template $head @{ title = (ConvertTo-Attr $hTitle); description = (ConvertTo-Attr $hDesc); canonical = "$site/insurance/"; ogtype = 'website'; jsonld = $json }
   $cards = (@($products | ForEach-Object { '        <a class="card" href="/insurance/' + $_.slug + '/"><b>' + $_.name + '</b><span class="d">' + $_.card + '</span><span class="go">See coverage &rarr;</span></a>' }) -join "`n")
-  $page = Expand-Template $hubT @{ head = $h.TrimEnd(); header = $header.TrimEnd(); footer = $footer.TrimEnd(); cards = $cards }
+  $page = Expand-Template $hubT @{ head = $h.TrimEnd(); header = $header.TrimEnd(); footer = $footer.TrimEnd(); partners = $partners.TrimEnd(); cards = $cards }
   Write-Text (Join-Path $root 'insurance\index.html') $page
   $pages = @("$site/insurance/") + $pages
   Write-Output 'built insurance/'
