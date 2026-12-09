@@ -119,6 +119,7 @@ schema: ContactPage
           if (!j || !j.success) throw new Error('not sent');
           showDone();
           try { gtag('event', 'contact_form_submit', { product: product.value }); } catch (e) {}
+          try { if (typeof window.fbq === 'function') window.fbq('track', 'Contact', { content_name: product.value }); } catch (e) {}
         })
         .catch(function () {
           fail.style.display = 'block';

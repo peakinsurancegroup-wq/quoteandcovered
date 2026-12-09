@@ -29,7 +29,7 @@
   <link rel="preload" as="image" href="images/geico-local-office-gecko.png">
   <link rel="preload" as="image" href="images/gecko.png">
 
-  <!-- Tracking on this page: Google Analytics (GA4 G-VT62RWZ9LK) and the Microsoft Advertising tag below. Nothing else. -->
+  <!-- Tracking on this page: Google Analytics (GA4 G-VT62RWZ9LK), the Microsoft Advertising tag and the Meta Pixel below. Nothing else. -->
   <script async src="https://www.googletagmanager.com/gtag/js?id=G-VT62RWZ9LK"></script>
   <script>
     window.dataLayer = window.dataLayer || [];
@@ -45,6 +45,18 @@
   <script>
     if (!navigator.globalPrivacyControl) {
       (function(w,d,t,r,u){var f,n,i;w[u]=w[u]||[],f=function(){var o={ti:"97296702"};o.q=w[u],w[u]=new UET(o),w[u].push("pageLoad")},n=d.createElement(t),n.src=r,n.async=1,n.onload=n.onreadystatechange=function(){var s=this.readyState;s&&s!=="loaded"&&s!=="complete"||(f(),n.onload=n.onreadystatechange=null)},i=d.getElementsByTagName(t)[0],i.parentNode.insertBefore(n,i)})(window,document,"script","https://bat.bing.com/bat.js","uetq");
+    }
+  </script>
+
+  <!-- Meta Pixel 1530364278941244 (named "Website" in John's Meta account), added 2026-12-09 for the Meta ads.
+       Skipped when the browser sends a Global Privacy Control opt-out signal. The pixel's automatic button and
+       page-data events are switched off: the only events sent are PageView, Lead (ZIP submitted) and Contact (contact form sent). -->
+  <script>
+    if (!navigator.globalPrivacyControl) {
+      !function(f,b,e,v,n,t,s){if(f.fbq)return;n=f.fbq=function(){n.callMethod?n.callMethod.apply(n,arguments):n.queue.push(arguments)};if(!f._fbq)f._fbq=n;n.push=n;n.loaded=!0;n.version='2.0';n.queue=[];t=b.createElement(e);t.async=!0;t.src=v;s=b.getElementsByTagName(e)[0];s.parentNode.insertBefore(t,s)}(window,document,'script','https://connect.facebook.net/en_US/fbevents.js');
+      fbq('set', 'autoConfig', false, '1530364278941244');
+      fbq('init', '1530364278941244');
+      fbq('track', 'PageView');
     }
   </script>
 
@@ -498,6 +510,11 @@
     } catch (e) {}
   }
 
+  // Meta Pixel: count a quote start as the standard "Lead" event. fbq does not exist when the pixel was skipped (privacy signal).
+  function metaLead() {
+    try { if (typeof window.fbq === 'function') window.fbq('track', 'Lead', { content_name: 'zip_quote' }); } catch (e) {}
+  }
+
   // Google Analytics events.
   function track(eventName, params, done) {
     var finished = false;
@@ -527,8 +544,9 @@
       var url = GEICO_QUOTE_URL.replace('{ZIP}', encodeURIComponent(zip));
       var started = Date.now();
       bingQuoteStart();
+      metaLead();
       track('generate_lead', { lead_source: 'zip_quote', value: 1.0, currency: 'USD' }, function () {
-        // Give both signals a moment to leave the browser; total wait stays under the 600 ms cap in track().
+        // Give the signals a moment to leave the browser; total wait stays under the 600 ms cap in track().
         setTimeout(function () { window.location.href = url; }, Math.max(0, 300 - (Date.now() - started)));
       });
     });
