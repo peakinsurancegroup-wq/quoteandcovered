@@ -16,7 +16,7 @@ a{color:var(--blue)}
 .top{background:var(--white);border-bottom:1px solid var(--line);position:sticky;top:0;z-index:5}
 .top .wrap{display:flex;align-items:center;justify-content:space-between;gap:16px;min-height:88px}
 .brand{display:flex;align-items:center;gap:14px;text-decoration:none;color:var(--ink);flex:none}
-.brand img{height:72px;width:auto}
+.brand img{height:50px;width:auto}
 .brand .who{border-left:1px solid var(--line);padding-left:14px;line-height:1.25}
 .brand .who strong{display:block;font-size:15px;font-weight:700}
 .brand .who span{font-size:13px;color:var(--muted)}
@@ -103,7 +103,7 @@ footer a{color:var(--muted)}
 
 @media (max-width:640px){
   .top .wrap{min-height:80px}
-  .brand img{height:68px}
+  .brand img{height:44px}
   .brand .who{display:none}
   .nav{gap:14px}
   .pill{padding:9px 14px;font-size:14px}
@@ -158,7 +158,7 @@ footer a{color:var(--muted)}
   .nav a.link{font-size:14px}
   .hide-s{display:none}
   .s-only{display:inline}
-  .brand img{height:56px}
+  .brand img{height:36px}
   .pill{padding:8px 12px;font-size:13.5px}
 }
 
