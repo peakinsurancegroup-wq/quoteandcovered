@@ -23,6 +23,7 @@ function Expand-Template([string]$text, [hashtable]$map) {
 }
 function ConvertTo-Attr([string]$s) { return $s.Replace('&', '&amp;').Replace('"', '&quot;').Replace('<', '&lt;') }
 function ConvertTo-JsonText([string]$s) { return $s.Replace('&amp;', '&').Replace('\', '\\').Replace('"', '\"') }
+function ConvertTo-Plain([string]$s) { return ([regex]::Replace($s, '<[^>]+>', '')).Replace('&nbsp;', ' ').Replace('&rarr;', '').Trim() }
 
 $head   = Read-Text (Join-Path $src 'partials\head.html')
 $header = Read-Text (Join-Path $src 'partials\header.html')
@@ -92,8 +93,15 @@ if (Test-Path (Join-Path $src 'pages')) {
     foreach ($need in 'path','title','description','crumb','schema') { if (-not $m.ContainsKey($need)) { throw "$($f.Name) is missing '$need'" } }
     $url = "$site/$($m.path)/"
     $json = '{"@context":"https://schema.org","@graph":[{"@type":"' + $m.schema + '","name":"' + (ConvertTo-JsonText $m.title) + '","url":"' + $url + '"},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Home","item":"' + $site + '/"},{"@type":"ListItem","position":2,"name":"' + (ConvertTo-JsonText $m.crumb) + '","item":"' + $url + '"}]}]}'
+    # Questions written as <details><summary>Q</summary><p>A</p></details> on the page are also listed in the page's schema.
+    $pageBody = $raw.Substring($cut + 5).TrimEnd()
+    $qa = @()
+    foreach ($mm in [regex]::Matches($pageBody, '<details><summary>(.*?)</summary><p>(.*?)</p></details>')) {
+      $qa += '{"@type":"Question","name":"' + (ConvertTo-JsonText (ConvertTo-Plain $mm.Groups[1].Value)) + '","acceptedAnswer":{"@type":"Answer","text":"' + (ConvertTo-JsonText (ConvertTo-Plain $mm.Groups[2].Value)) + '"}}'
+    }
+    if ($qa.Count) { $json = $json.Substring(0, $json.Length - 2) + ',{"@type":"FAQPage","mainEntity":[' + ($qa -join ',') + ']}]}' }
     $h = Expand-Template $head @{ title = (ConvertTo-Attr $m.title); description = (ConvertTo-Attr $m.description); canonical = $url; ogtype = 'website'; jsonld = $json }
-    $page = Expand-Template $pageT @{ head = $h.TrimEnd(); header = $header.TrimEnd(); footer = $footer.TrimEnd(); body = $raw.Substring($cut + 5).TrimEnd() }
+    $page = Expand-Template $pageT @{ head = $h.TrimEnd(); header = $header.TrimEnd(); footer = $footer.TrimEnd(); body = $pageBody }
     Write-Text (Join-Path (Join-Path $root $m.path) 'index.html') $page
     $pages += $url
     Write-Output "built $($m.path)/"

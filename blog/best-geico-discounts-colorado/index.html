@@ -70,14 +70,51 @@
       <img src="/images/geico-exclusive-agency.webp" alt="GEICO Exclusive Agency" width="1996" height="663">
       <div class="who"><strong>John Sanchez</strong><span>GEICO Insurance Agent</span></div>
     </a>
-    <nav class="nav" aria-label="Site">
-      <a class="link" href="/insurance/">Insurance</a>
-      <a class="link" href="/blog/">Articles</a>
-      <a class="link hide-s" href="/contact/">Contact</a>
-      <a class="pill" href="/#top"><span class="hide-s">Get a quote →</span><span class="s-only">Quote →</span></a>
-    </nav>
+    <a class="pill" href="/#top"><span class="hide-s">Get a quote →</span><span class="s-only">Quote →</span></a>
   </div>
+  <nav class="menu" aria-label="Site">
+    <div class="wrap menu-row">
+      <a href="/">Home</a>
+      <button type="button" class="menu-btn" aria-expanded="false" aria-controls="menu-auto">Auto <svg viewBox="0 0 12 8" aria-hidden="true"><path d="M1 1.500 6 6.500l5-5"/></svg></button>
+      <a href="/insurance/">Insurance</a>
+      <a href="/blog/">Articles</a>
+      <a href="/faq/">FAQ</a>
+      <a href="/about/">About</a>
+      <a href="/contact/">Contact</a>
+    </div>
+    <div class="menu-sub" id="menu-auto" hidden>
+      <div class="wrap">
+        <a class="main" href="/insurance/auto-insurance/">Auto insurance</a>
+        <a class="main" href="/insurance/auto-insurance/states/">States we serve</a>
+        <span class="menu-label">Requirements by state</span>
+        <a href="/insurance/auto-insurance/colorado/">Colorado</a>
+        <a href="/insurance/auto-insurance/arizona/">Arizona</a>
+        <a href="/insurance/auto-insurance/florida/">Florida</a>
+        <a href="/insurance/auto-insurance/montana/">Montana</a>
+        <a href="/insurance/auto-insurance/new-mexico/">New Mexico</a>
+        <a href="/insurance/auto-insurance/utah/">Utah</a>
+        <a href="/insurance/auto-insurance/wyoming/">Wyoming</a>
+      </div>
+    </div>
+  </nav>
 </header>
+<script>
+// Menu row: marks the current page and opens the Auto panel (auto page, states we serve, each state).
+(function () {
+  var btn = document.querySelector('.menu-btn'), sub = document.getElementById('menu-auto');
+  if (!btn || !sub) return;
+  var p = location.pathname, auto = p.indexOf('/insurance/auto-insurance/') === 0;
+  if (auto) btn.setAttribute('aria-current', 'page');
+  Array.prototype.forEach.call(document.querySelectorAll('.menu-row a'), function (a) {
+    var h = a.getAttribute('href');
+    if (h === '/' ? (p === '/' || p === '/index.html') : (p.indexOf(h) === 0 && !auto)) a.setAttribute('aria-current', 'page');
+  });
+  function set(open) { sub.hidden = !open; btn.setAttribute('aria-expanded', open ? 'true' : 'false'); }
+  btn.addEventListener('click', function (e) { e.stopPropagation(); set(sub.hidden); });
+  document.addEventListener('click', function (e) { if (!sub.hidden && !sub.contains(e.target)) set(false); });
+  document.addEventListener('keydown', function (e) { if (e.key === 'Escape' && !sub.hidden) { set(false); btn.focus(); } });
+})();
+</script>
 <main>
   <section class="band">
     <div class="narrow">
@@ -209,7 +246,7 @@
   <div class="wrap">
     <p><strong>John Sanchez - GEICO Insurance Agent</strong> · 200 Quebec St Bldg 600-201, Denver, CO 80230 · <a href="tel:+13038243430" data-call>(303) 824-3430</a> · <a href="mailto:teamdenver@geico.com" data-email>teamdenver@geico.com</a></p>
     <p>Independently owned and operated by Peak Insurance Group LLC, a GEICO Exclusive Agency. Quotes and policies are provided by GEICO. GEICO is a registered service mark of Government Employees Insurance Company, Washington, D.C. Coverage, discounts, and availability vary by state and are subject to underwriting. Articles on this site are general information, not a statement of what any policy covers; your policy documents govern.</p>
-    <p><a href="/">Home</a> · <a href="/insurance/">Insurance</a> · <a href="/blog/">Articles</a> · <a href="/contact/">Contact us</a> · <a href="/privacy.html">Privacy &amp; your choices</a> · <a href="https://www.geico.com/insurance-agents/colorado/denver/john-sanchez/" rel="noopener">Our GEICO agency page</a> · <a href="https://www.facebook.com/geicojohn" rel="noopener me">Facebook</a> · <a href="https://www.instagram.com/localdenvergeico/" rel="noopener me">Instagram</a></p>
+    <p><a href="/">Home</a> · <a href="/insurance/">Insurance</a> · <a href="/insurance/auto-insurance/states/">States we serve</a> · <a href="/blog/">Articles</a> · <a href="/faq/">FAQ</a> · <a href="/about/">About</a> · <a href="/contact/">Contact us</a> · <a href="/privacy.html">Privacy &amp; your choices</a> · <a href="https://www.geico.com/insurance-agents/colorado/denver/john-sanchez/" rel="noopener">Our GEICO agency page</a> · <a href="https://www.facebook.com/geicojohn" rel="noopener me">Facebook</a> · <a href="https://www.instagram.com/localdenvergeico/" rel="noopener me">Instagram</a></p>
     <p>© 2026 Peak Insurance Group LLC</p>
   </div>
 </footer>
