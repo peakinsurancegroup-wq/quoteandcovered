@@ -56,8 +56,8 @@ function Get-Card($p) {
   return "        <a class=""card"" href=""/blog/$($p.slug)/""><span class=""tag"">$($p.tag)</span><b>$($p.h1)</b><span class=""d"">$($p.card)</span><span class=""go"">Read the article &rarr;</span></a>"
 }
 
-$author = '{"@type":"Person","name":"John Sanchez","jobTitle":"GEICO Local Office agent","url":"' + $site + '/","sameAs":["https://www.facebook.com/geicojohn","https://www.instagram.com/localdenvergeico/"]}'
-$publisher = '{"@type":"Organization","name":"GEICO Local Office","url":"' + $site + '/","logo":{"@type":"ImageObject","url":"' + $site + '/icon-512.png"}}'
+$author = '{"@type":"Person","name":"John Sanchez","jobTitle":"GEICO Insurance Agent","url":"' + $site + '/","sameAs":["https://www.facebook.com/geicojohn","https://www.instagram.com/localdenvergeico/"]}'
+$publisher = '{"@type":"Organization","name":"John Sanchez - GEICO Insurance Agent","url":"' + $site + '/","logo":{"@type":"ImageObject","url":"' + $site + '/icon-512.png"}}'
 
 # ---- one page per post
 foreach ($p in $posts) {
@@ -141,7 +141,7 @@ if (Test-Path (Join-Path $src 'products')) {
     Write-Output "built insurance/$($p.slug)/"
   }
   $hTitle = 'Insurance We Offer | John Sanchez - GEICO Insurance Agent'
-  $hDesc  = 'Auto, home, renters, condo, motorcycle, RV, boat, umbrella and more from the GEICO Local Office of John Sanchez. See what each policy covers.'
+  $hDesc  = 'Auto, home, renters, condo, motorcycle, RV, boat, umbrella and more from the GEICO Exclusive Agency of John Sanchez. See what each policy covers.'
   $n = 0; $li = @()
   foreach ($p in $products) { $n++; $li += '{"@type":"ListItem","position":' + $n + ',"url":"' + $p.url + '","name":"' + (ConvertTo-JsonText $p.name) + '"}' }
   $json = '{"@context":"https://schema.org","@graph":[{"@type":"CollectionPage","name":"' + $hTitle + '","url":"' + $site + '/insurance/"},{"@type":"ItemList","itemListElement":[' + ($li -join ',') + ']},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Home","item":"' + $site + '/"},{"@type":"ListItem","position":2,"name":"Insurance","item":"' + $site + '/insurance/"}]}]}'
@@ -154,11 +154,11 @@ if (Test-Path (Join-Path $src 'products')) {
 }
 
 # ---- the Articles page
-$iTitle = 'GEICO Insurance Articles | John Sanchez, GEICO Local Office'
+$iTitle = 'GEICO Insurance Articles | John Sanchez - GEICO Insurance Agent'
 $iDesc  = 'Plain answers about GEICO insurance from a local GEICO agent: ratings, discounts in Colorado, and how GEICO compares.'
 $items = @(); $n = 0
 foreach ($p in $posts) { $n++; $items += '{"@type":"ListItem","position":' + $n + ',"url":"' + $p.url + '","name":"' + (ConvertTo-JsonText $p.h1) + '"}' }
-$iJson = '{"@context":"https://schema.org","@graph":[{"@type":"Blog","name":"GEICO Local Office articles","url":"' + $site + '/blog/","publisher":' + $publisher + '},{"@type":"ItemList","itemListElement":[' + ($items -join ',') + ']},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Home","item":"' + $site + '/"},{"@type":"ListItem","position":2,"name":"Articles","item":"' + $site + '/blog/"}]}]}'
+$iJson = '{"@context":"https://schema.org","@graph":[{"@type":"Blog","name":"GEICO insurance articles","url":"' + $site + '/blog/","publisher":' + $publisher + '},{"@type":"ItemList","itemListElement":[' + ($items -join ',') + ']},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Home","item":"' + $site + '/"},{"@type":"ListItem","position":2,"name":"Articles","item":"' + $site + '/blog/"}]}]}'
 $h = Expand-Template $head @{ title = (ConvertTo-Attr $iTitle); description = (ConvertTo-Attr $iDesc); canonical = "$site/blog/"; ogtype = 'website'; jsonld = $iJson }
 $page = Expand-Template $indexT @{ head = $h.TrimEnd(); header = $header.TrimEnd(); footer = $footer.TrimEnd(); cards = (@($posts | ForEach-Object { Get-Card $_ }) -join "`n") }
 Write-Text (Join-Path $root 'blog\index.html') $page
