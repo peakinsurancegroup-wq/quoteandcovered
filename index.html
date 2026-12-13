@@ -297,6 +297,9 @@
       @media (max-width:359px){.menu::after{content:"";position:absolute;top:0;right:0;bottom:0;width:26px;background:linear-gradient(90deg,rgba(255,255,255,0),var(--white));pointer-events:none}.top .menu .menu-row{padding-right:18px}}
     }
     /* "Taking you to GEICO" screen shown after a ZIP is entered, until GEICO's quote page opens. */
+    @keyframes quote-nudge{0%,100%{transform:scale(1)}25%{transform:scale(1.02);box-shadow:0 0 0 6px #A8DC80,0 28px 80px rgba(3,20,40,.45)}60%{transform:scale(1);box-shadow:0 0 0 6px #A8DC80,0 28px 80px rgba(3,20,40,.45)}}
+    .hero-stack .quote-card.nudge{animation:quote-nudge 1.1s ease-out}
+    @media (prefers-reduced-motion:reduce){@keyframes quote-nudge{0%,100%{transform:none}}}
     #handoff{position:fixed;inset:0;z-index:50;display:none;align-items:center;justify-content:center;padding:20px;background:rgba(6,35,66,.92)}
     #handoff.show{display:flex}
     .handoff-box{background:var(--white);color:var(--ink);border-radius:var(--radius);padding:30px 28px 24px;width:min(420px,100%);text-align:center;box-shadow:0 28px 80px rgba(3,20,40,.5)}
@@ -670,19 +673,42 @@
   });
 
   // Any link to the ZIP box scrolls to the top of the page and places the cursor in it.
+  // The quote box also flashes once, so the click visibly does something when the page is already at the top.
   var zipInput = document.getElementById('zip');
+  var quoteCard = document.querySelector('.quote-card');
+  function focusZip() {
+    if (zipInput) { try { zipInput.focus({ preventScroll: true }); } catch (e) { zipInput.focus(); } }
+  }
+  function nudgeQuote() {
+    if (!quoteCard) return;
+    quoteCard.classList.remove('nudge');
+    void quoteCard.offsetWidth; // restart the animation
+    quoteCard.classList.add('nudge');
+  }
+  function goToZip() {
+    var far = window.pageYOffset > 60;
+    focusZip(); // inside the click, so a phone opens its keyboard
+    try { window.scrollTo({ top: 0, behavior: 'smooth' }); } catch (e) { window.scrollTo(0, 0); }
+    if (!far) { nudgeQuote(); return; }
+    setTimeout(function () {
+      if (window.pageYOffset > 4) { // animation stalled or unsupported: jump without animating
+        try { window.scrollTo({ top: 0, left: 0, behavior: 'instant' }); } catch (e) { window.scrollTo(0, 0); }
+      }
+      focusZip();
+      nudgeQuote();
+    }, 700);
+  }
   Array.prototype.forEach.call(document.querySelectorAll('a[href="#top"]'), function (a) {
-    a.addEventListener('click', function (ev) {
-      ev.preventDefault();
-      try { window.scrollTo({ top: 0, behavior: 'smooth' }); } catch (e) { window.scrollTo(0, 0); }
-      setTimeout(function () {
-        if (window.pageYOffset > 4) { // animation stalled or unsupported: jump without animating
-          try { window.scrollTo({ top: 0, left: 0, behavior: 'instant' }); } catch (e) { window.scrollTo(0, 0); }
-        }
-        if (zipInput) { try { zipInput.focus({ preventScroll: true }); } catch (e) { zipInput.focus(); } }
-      }, 900);
-    });
+    a.addEventListener('click', function (ev) { ev.preventDefault(); goToZip(); });
   });
+  // Arriving from another page's quote button (address ends in #top): same treatment.
+  if (location.hash === '#top') {
+    window.addEventListener('load', function () {
+      window.scrollTo(0, 0);
+      focusZip();
+      nudgeQuote();
+    });
+  }
 })();
 </script>
 </body>
