@@ -191,9 +191,9 @@ footer a{color:var(--muted)}
 .menu-sub a.main:hover{background:var(--blue-mid);border-color:var(--blue-mid);color:var(--white)}
 .menu-label{flex:0 0 100%;margin-top:8px;text-align:center;font-size:12px;letter-spacing:.14em;text-transform:uppercase;font-weight:700;color:var(--muted)}
 @media (max-width:640px){
-  .menu-row a,.menu-btn{font-size:15px;padding:12px 13px 9px}
-  .menu::after{content:"";position:absolute;top:0;right:0;bottom:0;width:26px;background:linear-gradient(90deg,rgba(255,255,255,0),var(--white));pointer-events:none}
-  .top .menu .menu-row{padding-right:18px}
+  .top .menu .menu-row{gap:2px}
+  .menu-row a,.menu-btn{font-size:15px;padding:12px 9px 9px}
+  @media (max-width:359px){.menu::after{content:"";position:absolute;top:0;right:0;bottom:0;width:26px;background:linear-gradient(90deg,rgba(255,255,255,0),var(--white));pointer-events:none}.top .menu .menu-row{padding-right:18px}}
 }
 
 /* about page, state pages */
