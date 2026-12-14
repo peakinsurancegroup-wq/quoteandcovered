@@ -306,17 +306,18 @@
     .g-stars::after{content:"\2605\2605\2605\2605\2605";position:absolute;left:0;top:0;width:92%;overflow:hidden;color:#f5a623}
     .g-count{color:var(--muted)}
     #reviews{scroll-margin-top:120px}
-    .agent-card{position:relative;z-index:1;width:100%;margin-top:18px;display:flex;align-items:center;gap:20px;padding:18px 22px;border-radius:var(--radius);background:rgba(255,255,255,.1);border:1px solid rgba(255,255,255,.24);color:var(--white);text-align:left}
-    .agent-card img{flex:0 0 96px;width:96px;height:120px;object-fit:cover;object-position:center top;border-radius:12px}
-    .agent-card-name{font-size:20px;font-weight:800;line-height:1.2}
-    .agent-card-role{font-size:14px;color:rgba(255,255,255,.85);margin-top:2px}
-    .agent-card-states{display:flex;flex-wrap:wrap;align-items:center;gap:6px;margin-top:10px;font-size:13px}
+    .agent-card{position:relative;z-index:1;width:100%;margin-top:18px;display:flex;align-items:center;gap:22px;padding:18px 22px;border-radius:var(--radius);background:#e9f0fa;color:var(--ink);text-align:left;box-shadow:0 20px 56px rgba(3,20,40,.38)}
+    .agent-card-photo{flex:0 0 108px;width:108px;height:162px;border-radius:12px;overflow:hidden;background:#8d949c}
+    .agent-card-photo img{display:block;width:122%;max-width:none;height:auto;margin:-3.5% 0 0 -12%}
+    .agent-card-name{font-size:22px;font-weight:800;line-height:1.2}
+    .agent-card-logo{display:block;height:36px;width:auto;margin-top:8px;mix-blend-mode:multiply}
+    .agent-card-states{display:flex;flex-wrap:wrap;align-items:center;gap:6px;margin-top:12px;font-size:13px}
     .agent-card-states span{flex:0 0 100%;font-weight:700;margin-bottom:1px}
-    .agent-card-states a{padding:4px 10px;border-radius:999px;background:rgba(255,255,255,.16);color:var(--white);text-decoration:none;font-weight:600}
-    .agent-card-states a:hover{background:var(--lime);color:var(--navy)}
-    .agent-card-nap{margin-top:10px;font-size:14px;color:rgba(255,255,255,.88)}
-    .agent-card-nap a{color:var(--white);font-weight:700;text-decoration:none;white-space:nowrap}
-    @media (max-width:640px){.g-rating{gap:6px;padding:8px 12px;font-size:14px}.agent-card{align-items:flex-start;gap:14px;padding:14px}.agent-card img{flex-basis:76px;width:76px;height:95px}.agent-card-name{font-size:18px}.agent-card-role{font-size:13px}.agent-card-nap .sep{display:none}.agent-card-nap a{display:block;margin-top:2px}}
+    .agent-card-states a{padding:4px 10px;border-radius:999px;background:var(--white);border:1px solid #cfdaea;color:var(--blue);text-decoration:none;font-weight:700}
+    .agent-card-states a:hover{background:var(--blue);border-color:var(--blue);color:var(--white)}
+    .agent-card-nap{margin-top:10px;font-size:14px;color:var(--muted)}
+    .agent-card-nap a{color:var(--ink);font-weight:700;text-decoration:none;white-space:nowrap}
+    @media (max-width:640px){.g-rating{gap:6px;padding:8px 12px;font-size:14px}.agent-card{align-items:flex-start;gap:14px;padding:14px}.agent-card-photo{flex-basis:84px;width:84px;height:126px}.agent-card-name{font-size:19px}.agent-card-logo{height:30px}.agent-card-nap .sep{display:none}.agent-card-nap a{display:block;margin-top:2px}}
     @keyframes quote-nudge{0%,100%{transform:scale(1)}25%{transform:scale(1.02);box-shadow:0 0 0 6px #A8DC80,0 28px 80px rgba(3,20,40,.45)}60%{transform:scale(1);box-shadow:0 0 0 6px #A8DC80,0 28px 80px rgba(3,20,40,.45)}}
     .hero-stack .quote-card.nudge{animation:quote-nudge 1.1s ease-out}
     #top{scroll-margin-top:260px}
@@ -412,10 +413,10 @@
         </ul>
       </div>
       <div class="agent-card">
-        <img src="images/john-sanchez-geico.webp" alt="John Sanchez, GEICO Insurance Agent" width="357" height="500">
+        <div class="agent-card-photo"><img src="images/john-sanchez-geico.webp" alt="John Sanchez, GEICO Insurance Agent" width="357" height="500"></div>
         <div class="agent-card-body">
           <p class="agent-card-name">John Sanchez</p>
-          <p class="agent-card-role">GEICO Insurance Agent · In insurance since 2006</p>
+          <img class="agent-card-logo" src="images/geico-exclusive-agency.webp" alt="GEICO Exclusive Agency" width="1996" height="663">
           <p class="agent-card-states"><span>Licensed in:</span>
         <a href="/insurance/auto-insurance/colorado/">Colorado</a>
         <a href="/insurance/auto-insurance/utah/">Utah</a>
@@ -498,7 +499,7 @@
     <div class="wrap">
       <div class="facts">
         <div class="fact"><strong>2006</strong><span>in insurance since</span></div>
-        <div class="fact"><strong>7 states</strong><span>CO · AZ · FL · MT · NM · UT · WY</span></div>
+        <div class="fact"><strong>6 states</strong><span>CO · UT · WY · AZ · MT · FL</span></div>
         <div class="fact"><strong>4.6★</strong><span>rated on Google</span></div>
         <div class="fact"><strong>Español</strong><span>Hablamos Español</span></div>
       </div>
