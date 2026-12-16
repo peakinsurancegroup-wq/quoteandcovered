@@ -7,7 +7,7 @@
 $ErrorActionPreference = 'Stop'
 $src  = $PSScriptRoot
 $root = Split-Path -Parent $src
-$site = 'https://johnsanchezgeicoinsuranceagent.com'
+$site = 'https://johnsanchezinsurance.com'
 $utf8 = New-Object System.Text.UTF8Encoding($false)
 $inv  = [Globalization.CultureInfo]::InvariantCulture
 
