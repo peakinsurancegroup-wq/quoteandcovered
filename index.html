@@ -89,6 +89,11 @@
     .brand .who span{font-size:13px;color:var(--muted)}
     .pill{display:inline-flex;align-items:center;gap:8px;padding:10px 18px;border:2px solid var(--blue);border-radius:999px;color:var(--white);font-weight:800;text-decoration:none;white-space:nowrap;font-size:15px;background:var(--blue)}
     .pill:hover{background:var(--blue-mid);border-color:var(--blue-mid)}
+    .top-actions{display:flex;align-items:center;gap:10px}
+    .pill.call{background:var(--white);color:var(--blue)}
+    .pill.call:hover{background:#e9f0fa;border-color:var(--blue)}
+    .pill.call svg{width:16px;height:16px;flex:none;fill:none;stroke:currentColor;stroke-width:2.2;stroke-linecap:round;stroke-linejoin:round}
+    @media (max-width:820px){.pill.call .num{display:none}}
 
     /* hero */
     .hero{background:linear-gradient(180deg,rgba(6,35,66,0) 45%,var(--navy) 100%),linear-gradient(165deg,var(--blue-bright) 0%,var(--blue) 55%,var(--navy) 100%);color:var(--white);padding:22px 0 52px;text-align:center}
@@ -96,10 +101,6 @@
     .eyebrow{display:inline-block;font-size:12px;letter-spacing:.16em;text-transform:uppercase;font-weight:700;opacity:.9;margin-bottom:18px}
     h1{font-size:clamp(28px,3.6vw,44px);line-height:1.18;font-weight:800;letter-spacing:-.015em;max-width:32ch;margin:0 auto 6px;text-wrap:balance}
     h1 .lime{color:var(--lime)}
-    .hero-h1{font-size:clamp(34px,5vw,62px);line-height:1.1;letter-spacing:-.02em;max-width:none;margin:8px auto -10px}
-    .hero-h1 .h1-logo{display:inline-block;height:1.45em;width:auto;vertical-align:baseline;transform:translateY(.22em);margin:0 .08em;filter:drop-shadow(0 2px 2px rgba(0,0,0,.25));user-select:none}
-    .hero-copy .hero-line{color:var(--white);font-size:clamp(28px,3.6vw,44px);line-height:1.18;font-weight:800;letter-spacing:-.015em;max-width:32ch;margin:0 auto 6px;text-wrap:balance}
-    .hero-line .lime{color:var(--lime)}
     .lead{margin:18px auto 0;font-size:18px;max-width:56ch;opacity:.95}
     .quote-card{background:var(--white);color:var(--ink);border-radius:var(--radius);padding:28px 28px 24px;box-shadow:var(--shadow);max-width:640px;margin:32px auto 0;text-align:left}
     .quote-wrap{width:100%;max-width:680px;display:flex;flex-direction:column;align-items:center}
@@ -116,7 +117,8 @@
     .zip-form{display:flex;gap:10px}
     .zip-form input{flex:1;min-width:0;font-size:19px;padding:15px 16px;border:2px solid var(--line);border-radius:12px;font-family:inherit;letter-spacing:.04em}
     .zip-form input:focus{outline:none;border-color:var(--blue);box-shadow:0 0 0 4px rgba(20,73,149,.18)}
-    .zip-form button{font-size:17px;font-weight:800;padding:15px 24px;border:0;border-radius:12px;background:var(--blue);color:var(--white);cursor:pointer;font-family:inherit;white-space:nowrap}
+    .zip-form button{font-size:17px;font-weight:800;padding:15px 24px;border:0;border-radius:12px;background:var(--blue);color:var(--white);cursor:pointer;font-family:inherit;white-space:nowrap;display:inline-flex;align-items:center;justify-content:center;gap:.34em}
+    .zip-form button .btn-logo{display:block;height:1.9em;width:auto;margin:-.62em 0 -.28em;user-select:none}
     .zip-form button:hover{background:var(--blue-mid)}
     .zip-form button:disabled{opacity:.7;cursor:wait}
     .zip-error{display:none;color:#b00020;font-size:14px;margin-top:8px}
@@ -253,8 +255,7 @@
       .rev-grid{columns:1}
       .hero{padding:12px 0 44px}
       .gecko-peek{width:140px;margin-bottom:-24px}
-      .hero-h1{font-size:clamp(27px,8.6vw,34px);margin:10px auto -8px}
-      .top .wrap{justify-content:center;min-height:62px}
+      .top .wrap{justify-content:space-between;min-height:62px}
       .brand img{height:44px}
       .pill{display:none}
       .hero-stack .quote-card{padding:26px 18px 20px}
@@ -270,6 +271,9 @@
       .zip-form{flex-direction:column}
       .brand .who{display:none}
       .pill span{display:none}
+      .pill.call{display:inline-flex;padding:8px 14px;font-size:14px}
+      .pill.call span{display:inline}
+      .pill.call .num{display:none}
       .quote-card{padding:22px 18px 18px}
     }
     /* Partner logo scroll (between the hero and the bio) */
@@ -354,7 +358,10 @@
       <img src="/images/geico-exclusive-agency.webp" alt="GEICO Exclusive Agency" width="1996" height="663">
       <div class="who"><strong>John Sanchez</strong><span>GEICO Insurance Agent</span></div>
     </a>
-    <a class="pill" href="#top">Get a quote →</a>
+    <div class="top-actions">
+      <a class="pill call" href="tel:+13038243430" data-call aria-label="Call (303) 824-3430"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M22 16.9v3a2 2 0 0 1-2.2 2 19.8 19.8 0 0 1-8.6-3.1 19.5 19.5 0 0 1-6-6A19.8 19.8 0 0 1 2.1 4.2 2 2 0 0 1 4.1 2h3a2 2 0 0 1 2 1.7c.1 1 .4 1.9.7 2.8a2 2 0 0 1-.5 2.1L8.1 9.9a16 16 0 0 0 6 6l1.3-1.3a2 2 0 0 1 2.1-.4c.9.3 1.8.6 2.8.7a2 2 0 0 1 1.7 2z"/></svg><span>Call<span class="num"> (303) 824-3430</span></span></a>
+      <a class="pill" href="#top">Get a quote →</a>
+    </div>
   </div>
   <nav class="menu" aria-label="Site">
     <div class="wrap menu-row">
@@ -400,14 +407,14 @@
 <main>
   <section class="hero" id="top">
     <div class="wrap hero-stack">
-      <h1 class="hero-h1">Get your <img class="h1-logo" src="images/geico-gecko-wordmark-white.webp" alt="GEICO" width="640" height="187" fetchpriority="high"><br>quote in minutes.</h1>
       <div class="quote-wrap">
+      <img class="gecko-peek" src="images/gecko.png" alt="The GEICO Gecko" width="360" height="435" fetchpriority="high">
       <div class="quote-card">
         <h2>Start your GEICO quote</h2>
         <p class="hint">Enter your ZIP to get your rate in minutes.</p>
         <form class="zip-form" id="zip-form" action="https://sales.geico.com/" method="get" autocomplete="postal-code" novalidate>
           <input type="text" name="POL_ratedZip5" id="zip" inputmode="numeric" pattern="[0-9]{5}" maxlength="5" placeholder="Enter ZIP code" aria-label="ZIP code" required>
-          <button type="submit">Get My Quote →</button>
+          <button type="submit">Get my <img class="btn-logo" src="images/geico-gecko-wordmark-white.webp" alt="GEICO" width="640" height="187"> quote →</button>
         </form>
         <p class="zip-error">Please enter a 5-digit ZIP code.</p>
         <div class="trust"><span>Real GEICO rates</span><span>A few minutes</span><span>No obligation</span></div>
@@ -454,7 +461,7 @@
       </div>
 
       <div class="hero-copy">
-        <h2 class="hero-line">GEICO auto insurance. A local agent.<br><span class="lime">Quote and covered in minutes.</span></h2>
+        <h1>GEICO auto insurance. A local agent.<br><span class="lime">Quote and covered in minutes.</span></h1>
       </div>
     </div>
   </section>
@@ -602,7 +609,7 @@
       <div class="quote-card">
         <form class="zip-form" id="zip-form-2" action="https://sales.geico.com/" method="get" autocomplete="postal-code" novalidate>
           <input type="text" name="POL_ratedZip5" inputmode="numeric" pattern="[0-9]{5}" maxlength="5" placeholder="Enter ZIP code" aria-label="ZIP code" required>
-          <button type="submit">Get My Quote →</button>
+          <button type="submit">Get my <img class="btn-logo" src="images/geico-gecko-wordmark-white.webp" alt="GEICO" width="640" height="187"> quote →</button>
         </form>
         <p class="zip-error">Please enter a 5-digit ZIP code.</p>
         <div class="trust"><span>Real GEICO rates</span><span>A few minutes</span><span>No obligation</span></div>
@@ -689,7 +696,7 @@
     if (!ev.persisted) return;
     var o = document.getElementById('handoff'); if (o) o.classList.remove('show');
     Array.prototype.forEach.call(document.querySelectorAll('form.zip-form button'), function (b) {
-      b.disabled = false; if (b.getAttribute('data-label')) b.textContent = b.getAttribute('data-label');
+      b.disabled = false; if (b.getAttribute('data-label')) b.innerHTML = b.getAttribute('data-label');
     });
   });
 
@@ -702,7 +709,7 @@
       if (zip.length !== 5) { if (err) err.style.display = 'block'; input.focus(); return; }
       if (err) err.style.display = 'none';
       var btn = form.querySelector('button');
-      if (btn) { btn.disabled = true; btn.setAttribute('data-label', btn.textContent); btn.textContent = 'Opening your GEICO quote…'; }
+      if (btn) { btn.disabled = true; btn.setAttribute('data-label', btn.innerHTML); btn.textContent = 'Opening your GEICO quote…'; }
       showHandoff(zip);
       var url = GEICO_QUOTE_URL.replace('{ZIP}', encodeURIComponent(zip));
       var started = Date.now();
