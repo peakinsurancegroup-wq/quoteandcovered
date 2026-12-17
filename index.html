@@ -117,8 +117,7 @@
     .zip-form{display:flex;gap:10px}
     .zip-form input{flex:1;min-width:0;font-size:19px;padding:15px 16px;border:2px solid var(--line);border-radius:12px;font-family:inherit;letter-spacing:.04em}
     .zip-form input:focus{outline:none;border-color:var(--blue);box-shadow:0 0 0 4px rgba(20,73,149,.18)}
-    .zip-form button{font-size:17px;font-weight:800;padding:15px 24px;border:0;border-radius:12px;background:var(--blue);color:var(--white);cursor:pointer;font-family:inherit;white-space:nowrap;display:inline-flex;align-items:center;justify-content:center;gap:.34em}
-    .zip-form button .btn-logo{display:block;height:1.9em;width:auto;margin:-.62em 0 -.28em;user-select:none}
+    .zip-form button{font-size:17px;font-weight:800;padding:15px 24px;border:0;border-radius:12px;background:var(--blue);color:var(--white);cursor:pointer;font-family:inherit;white-space:nowrap}
     .zip-form button:hover{background:var(--blue-mid)}
     .zip-form button:disabled{opacity:.7;cursor:wait}
     .zip-error{display:none;color:#b00020;font-size:14px;margin-top:8px}
@@ -414,7 +413,7 @@
         <p class="hint">Enter your ZIP to get your rate in minutes.</p>
         <form class="zip-form" id="zip-form" action="https://sales.geico.com/" method="get" autocomplete="postal-code" novalidate>
           <input type="text" name="POL_ratedZip5" id="zip" inputmode="numeric" pattern="[0-9]{5}" maxlength="5" placeholder="Enter ZIP code" aria-label="ZIP code" required>
-          <button type="submit">Get my <img class="btn-logo" src="images/geico-gecko-wordmark-white.webp" alt="GEICO" width="640" height="187"> quote →</button>
+          <button type="submit">Get My Quote →</button>
         </form>
         <p class="zip-error">Please enter a 5-digit ZIP code.</p>
         <div class="trust"><span>Real GEICO rates</span><span>A few minutes</span><span>No obligation</span></div>
@@ -609,7 +608,7 @@
       <div class="quote-card">
         <form class="zip-form" id="zip-form-2" action="https://sales.geico.com/" method="get" autocomplete="postal-code" novalidate>
           <input type="text" name="POL_ratedZip5" inputmode="numeric" pattern="[0-9]{5}" maxlength="5" placeholder="Enter ZIP code" aria-label="ZIP code" required>
-          <button type="submit">Get my <img class="btn-logo" src="images/geico-gecko-wordmark-white.webp" alt="GEICO" width="640" height="187"> quote →</button>
+          <button type="submit">Get My Quote →</button>
         </form>
         <p class="zip-error">Please enter a 5-digit ZIP code.</p>
         <div class="trust"><span>Real GEICO rates</span><span>A few minutes</span><span>No obligation</span></div>
@@ -696,7 +695,7 @@
     if (!ev.persisted) return;
     var o = document.getElementById('handoff'); if (o) o.classList.remove('show');
     Array.prototype.forEach.call(document.querySelectorAll('form.zip-form button'), function (b) {
-      b.disabled = false; if (b.getAttribute('data-label')) b.innerHTML = b.getAttribute('data-label');
+      b.disabled = false; if (b.getAttribute('data-label')) b.textContent = b.getAttribute('data-label');
     });
   });
 
@@ -709,7 +708,7 @@
       if (zip.length !== 5) { if (err) err.style.display = 'block'; input.focus(); return; }
       if (err) err.style.display = 'none';
       var btn = form.querySelector('button');
-      if (btn) { btn.disabled = true; btn.setAttribute('data-label', btn.innerHTML); btn.textContent = 'Opening your GEICO quote…'; }
+      if (btn) { btn.disabled = true; btn.setAttribute('data-label', btn.textContent); btn.textContent = 'Opening your GEICO quote…'; }
       showHandoff(zip);
       var url = GEICO_QUOTE_URL.replace('{ZIP}', encodeURIComponent(zip));
       var started = Date.now();
