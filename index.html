@@ -96,6 +96,10 @@
     .eyebrow{display:inline-block;font-size:12px;letter-spacing:.16em;text-transform:uppercase;font-weight:700;opacity:.9;margin-bottom:18px}
     h1{font-size:clamp(28px,3.6vw,44px);line-height:1.18;font-weight:800;letter-spacing:-.015em;max-width:32ch;margin:0 auto 6px;text-wrap:balance}
     h1 .lime{color:var(--lime)}
+    .hero-h1{font-size:clamp(34px,5vw,62px);line-height:1.1;letter-spacing:-.02em;max-width:none;margin:8px auto -10px}
+    .hero-h1 .h1-logo{display:inline-block;height:1.45em;width:auto;vertical-align:baseline;transform:translateY(.22em);margin:0 .08em;filter:drop-shadow(0 2px 2px rgba(0,0,0,.25));user-select:none}
+    .hero-copy .hero-line{color:var(--white);font-size:clamp(28px,3.6vw,44px);line-height:1.18;font-weight:800;letter-spacing:-.015em;max-width:32ch;margin:0 auto 6px;text-wrap:balance}
+    .hero-line .lime{color:var(--lime)}
     .lead{margin:18px auto 0;font-size:18px;max-width:56ch;opacity:.95}
     .quote-card{background:var(--white);color:var(--ink);border-radius:var(--radius);padding:28px 28px 24px;box-shadow:var(--shadow);max-width:640px;margin:32px auto 0;text-align:left}
     .quote-wrap{width:100%;max-width:680px;display:flex;flex-direction:column;align-items:center}
@@ -249,6 +253,7 @@
       .rev-grid{columns:1}
       .hero{padding:12px 0 44px}
       .gecko-peek{width:140px;margin-bottom:-24px}
+      .hero-h1{font-size:clamp(27px,8.6vw,34px);margin:10px auto -8px}
       .top .wrap{justify-content:center;min-height:62px}
       .brand img{height:44px}
       .pill{display:none}
@@ -395,8 +400,8 @@
 <main>
   <section class="hero" id="top">
     <div class="wrap hero-stack">
+      <h1 class="hero-h1">Get your <img class="h1-logo" src="images/geico-gecko-wordmark-white.webp" alt="GEICO" width="640" height="187" fetchpriority="high"><br>quote in minutes.</h1>
       <div class="quote-wrap">
-      <img class="gecko-peek" src="images/gecko.png" alt="The GEICO Gecko" width="360" height="435" fetchpriority="high">
       <div class="quote-card">
         <h2>Start your GEICO quote</h2>
         <p class="hint">Enter your ZIP to get your rate in minutes.</p>
@@ -449,7 +454,7 @@
       </div>
 
       <div class="hero-copy">
-        <h1>GEICO auto insurance. A local agent.<br><span class="lime">Quote and covered in minutes.</span></h1>
+        <h2 class="hero-line">GEICO auto insurance. A local agent.<br><span class="lime">Quote and covered in minutes.</span></h2>
       </div>
     </div>
   </section>
