@@ -107,6 +107,7 @@
     .gecko-peek{width:178px;height:auto;margin:0 auto -30px;position:relative;z-index:0;pointer-events:none;user-select:none}
     .hero-stack .quote-card{position:relative;z-index:1;margin:0;width:100%;max-width:680px;padding:36px 36px 30px;text-align:center;box-shadow:0 28px 80px rgba(3,20,40,.45)}
     .hero-stack .quote-card h2{font-size:clamp(26px,3.2vw,34px);margin-bottom:20px}
+    .hero-stack .quote-card h1{font-size:clamp(26px,3.2vw,34px);line-height:1.12;letter-spacing:-.01em;max-width:none;margin:0 0 20px;text-wrap:wrap}
     .hero-stack .quote-card .hint{font-size:17px;margin-bottom:22px}
     .hero-stack .zip-form input{font-size:22px;padding:18px 16px;text-align:center}
     .hero-stack .zip-form button{font-size:19px;padding:18px 28px}
@@ -411,7 +412,7 @@
       <div class="quote-wrap">
       <img class="gecko-peek" src="images/gecko.png" alt="The GEICO Gecko" width="360" height="435" fetchpriority="high">
       <div class="quote-card">
-        <h2>Start your GEICO quote</h2>
+        <h1>Start your GEICO quote</h1>
         <form class="zip-form" id="zip-form" action="https://sales.geico.com/" method="get" autocomplete="postal-code" novalidate>
           <input type="text" name="POL_ratedZip5" id="zip" inputmode="numeric" pattern="[0-9]{5}" maxlength="5" placeholder="Enter ZIP code" aria-label="ZIP code" required>
           <button type="submit">Get My Quote →</button>
@@ -463,9 +464,6 @@
         </div>
       </div>
 
-      <div class="hero-copy">
-        <h1>GEICO auto insurance. A local agent.<br><span class="lime">Quote and covered in minutes.</span></h1>
-      </div>
     </div>
   </section>
 
