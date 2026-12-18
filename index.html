@@ -85,7 +85,7 @@
     .brand{display:flex;align-items:center;gap:14px;text-decoration:none;color:var(--ink)}
     .brand img{height:50px;width:auto}
     .brand .who{border-left:1px solid var(--line);padding-left:14px;line-height:1.25}
-    .brand .who strong{display:block;font-size:15px;font-weight:700}
+    .brand .who strong{display:block;font-size:18px;font-weight:800;color:var(--blue)}
     .brand .who span{font-size:13px;color:var(--muted)}
     .pill{display:inline-flex;align-items:center;gap:8px;padding:10px 18px;border:2px solid var(--blue);border-radius:999px;color:var(--white);font-weight:800;text-decoration:none;white-space:nowrap;font-size:15px;background:var(--blue)}
     .pill:hover{background:var(--blue-mid);border-color:var(--blue-mid)}
@@ -106,7 +106,7 @@
     .quote-wrap{width:100%;max-width:680px;display:flex;flex-direction:column;align-items:center}
     .gecko-peek{width:178px;height:auto;margin:0 auto -30px;position:relative;z-index:0;pointer-events:none;user-select:none}
     .hero-stack .quote-card{position:relative;z-index:1;margin:0;width:100%;max-width:680px;padding:36px 36px 30px;text-align:center;box-shadow:0 28px 80px rgba(3,20,40,.45)}
-    .hero-stack .quote-card h2{font-size:clamp(26px,3.2vw,34px);margin-bottom:6px}
+    .hero-stack .quote-card h2{font-size:clamp(26px,3.2vw,34px);margin-bottom:20px}
     .hero-stack .quote-card .hint{font-size:17px;margin-bottom:22px}
     .hero-stack .zip-form input{font-size:22px;padding:18px 16px;text-align:center}
     .hero-stack .zip-form button{font-size:19px;padding:18px 28px}
@@ -173,6 +173,9 @@
     .hero .how h2{color:var(--white);margin-top:10px;font-size:clamp(24px,3vw,34px)}
     .hero .how .eyebrow{margin-bottom:0;color:var(--lime)}
     .hero .steps{margin-top:34px}
+    .how-more{margin-top:34px;padding-top:26px;border-top:1px solid rgba(255,255,255,.2)}
+    .how-more .q{font-size:19px;font-weight:700;text-wrap:balance}
+    .how-more .cta-call{margin-top:16px}
     .hero .steps::before{background:rgba(255,255,255,.22)}
     .hero .step b{background:var(--lime);color:var(--navy);box-shadow:none}
     .hero .step h3{color:var(--white);font-size:17px}
@@ -287,12 +290,12 @@
     @media (prefers-reduced-motion:reduce){.partners-track{animation:none;width:auto;justify-content:center}.partners-set{flex-wrap:wrap;justify-content:center;gap:22px 34px;padding:0 20px}.partners-set:last-child{display:none}}
 
     /* Menu row under the logo (same rules in index.html and css/site.css). Scrolls sideways on phones; the Auto button opens a panel. */
-    .menu{position:relative;background:var(--white);border-top:1px solid var(--line)}
+    .menu{position:relative;background:#e9f0fa}
     .top .menu .menu-row{display:flex;align-items:stretch;justify-content:flex-start;gap:8px;min-height:0;overflow-x:auto;scrollbar-width:none;-webkit-overflow-scrolling:touch}
     .menu-row::-webkit-scrollbar{display:none}
     .menu-row a,.menu-btn{flex:0 0 auto;display:inline-flex;align-items:center;gap:7px;font:inherit;font-weight:700;font-size:16px;line-height:1.4;color:var(--ink);text-decoration:none;white-space:nowrap;padding:15px 20px 12px;border:0;border-bottom:3px solid transparent;background:none;cursor:pointer}
     .menu-row > :first-child{margin-left:auto}.menu-row > :last-child{margin-right:auto}
-    .menu-row a:hover,.menu-btn:hover,.menu-row [aria-current="page"],.menu-btn[aria-expanded="true"]{color:var(--blue);border-bottom-color:var(--blue)}
+    .menu-row a:hover,.menu-btn:hover,.menu-row [aria-current="page"],.menu-btn[aria-expanded="true"]{color:var(--blue);border-bottom-color:#00843D}
     .menu-btn svg{width:11px;height:8px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round;transition:transform .15s}
     .menu-btn[aria-expanded="true"] svg{transform:rotate(180deg)}
     .menu-sub{position:absolute;left:0;right:0;top:100%;background:var(--white);border-top:1px solid var(--line);border-bottom:1px solid var(--line);box-shadow:0 18px 40px rgba(6,35,66,.16);padding:16px 0 18px}
@@ -306,7 +309,7 @@
     @media (max-width:640px){
       .top .menu .menu-row{gap:2px}
   .menu-row a,.menu-btn{font-size:15px;padding:12px 9px 9px}
-      @media (max-width:359px){.menu::after{content:"";position:absolute;top:0;right:0;bottom:0;width:26px;background:linear-gradient(90deg,rgba(255,255,255,0),var(--white));pointer-events:none}.top .menu .menu-row{padding-right:18px}}
+      @media (max-width:359px){.menu::after{content:"";position:absolute;top:0;right:0;bottom:0;width:26px;background:linear-gradient(90deg,rgba(233,240,250,0),#e9f0fa);pointer-events:none}.top .menu .menu-row{padding-right:18px}}
     }
     /* "Taking you to GEICO" screen shown after a ZIP is entered, until GEICO's quote page opens. */
     .g-rating{display:inline-flex;align-items:center;gap:8px;margin-top:16px;padding:8px 16px;border:1px solid var(--line);border-radius:999px;background:var(--white);color:var(--ink);text-decoration:none;font-size:15px;line-height:1}
@@ -355,11 +358,10 @@
   <div class="wrap">
     <a class="brand" href="/" aria-label="John Sanchez, GEICO Insurance Agent">
       <img src="/images/geico-exclusive-agency.webp" alt="GEICO Exclusive Agency" width="1996" height="663">
-      <div class="who"><strong>John Sanchez</strong><span>GEICO Insurance Agent</span></div>
+      <div class="who"><strong>John Sanchez</strong></div>
     </a>
     <div class="top-actions">
       <a class="pill call" href="tel:+13038243430" data-call aria-label="Call (303) 824-3430"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M22 16.9v3a2 2 0 0 1-2.2 2 19.8 19.8 0 0 1-8.6-3.1 19.5 19.5 0 0 1-6-6A19.8 19.8 0 0 1 2.1 4.2 2 2 0 0 1 4.1 2h3a2 2 0 0 1 2 1.7c.1 1 .4 1.9.7 2.8a2 2 0 0 1-.5 2.1L8.1 9.9a16 16 0 0 0 6 6l1.3-1.3a2 2 0 0 1 2.1-.4c.9.3 1.8.6 2.8.7a2 2 0 0 1 1.7 2z"/></svg><span>Call<span class="num"> (303) 824-3430</span></span></a>
-      <a class="pill" href="#top">Get a quote →</a>
     </div>
   </div>
   <nav class="menu" aria-label="Site">
@@ -410,13 +412,11 @@
       <img class="gecko-peek" src="images/gecko.png" alt="The GEICO Gecko" width="360" height="435" fetchpriority="high">
       <div class="quote-card">
         <h2>Start your GEICO quote</h2>
-        <p class="hint">Enter your ZIP to get your rate in minutes.</p>
         <form class="zip-form" id="zip-form" action="https://sales.geico.com/" method="get" autocomplete="postal-code" novalidate>
           <input type="text" name="POL_ratedZip5" id="zip" inputmode="numeric" pattern="[0-9]{5}" maxlength="5" placeholder="Enter ZIP code" aria-label="ZIP code" required>
           <button type="submit">Get My Quote →</button>
         </form>
         <p class="zip-error">Please enter a 5-digit ZIP code.</p>
-        <div class="trust"><span>Real GEICO rates</span><span>A few minutes</span><span>No obligation</span></div>
         <a class="g-rating" href="#reviews" aria-label="Rated 4.6 out of 5 on Google, from 228 reviews. Read what our clients say.">
           <svg class="g-logo" viewBox="0 0 48 48" aria-hidden="true"><path fill="#EA4335" d="M24 9.5c3.54 0 6.71 1.22 9.21 3.6l6.85-6.85C35.9 2.38 30.47 0 24 0 14.62 0 6.51 5.38 2.56 13.22l7.98 6.19C12.43 13.72 17.74 9.5 24 9.5z"/><path fill="#4285F4" d="M46.98 24.55c0-1.57-.15-3.09-.38-4.55H24v9.02h12.94c-.58 2.96-2.26 5.48-4.78 7.18l7.73 6c4.51-4.18 7.09-10.36 7.09-17.65z"/><path fill="#FBBC05" d="M10.53 28.59c-.48-1.45-.76-2.99-.76-4.59s.27-3.14.76-4.59l-7.98-6.19C.92 16.46 0 20.12 0 24c0 3.88.92 7.54 2.56 10.78l7.97-6.19z"/><path fill="#34A853" d="M24 48c6.48 0 11.93-2.13 15.89-5.81l-7.73-6c-2.15 1.45-4.92 2.3-8.16 2.3-6.26 0-11.57-4.22-13.47-9.91l-7.98 6.19C6.51 42.62 14.62 48 24 48z"/></svg>
           <b>4.6</b>
@@ -456,6 +456,10 @@
           <div class="step"><b>1</b><h3>Enter your ZIP code</h3><p>That is all GEICO needs to start your quote.</p></div>
           <div class="step"><b>2</b><h3>See your GEICO quote</h3><p>You go straight to GEICO's secure quote page with our office attached.</p></div>
           <div class="step"><b>3</b><h3>Start your policy, or call us</h3><p>Start online, or call and we will finish it together. Hablamos Español.</p></div>
+        </div>
+        <div class="how-more">
+          <p class="q">Need home, condo, renters or another type of coverage? We can help with that too.</p>
+          <p class="cta-call"><a class="btn" href="tel:+13038243430" data-call><svg class="ph" viewBox="0 0 24 24" aria-hidden="true"><path d="M22 16.9v3a2 2 0 0 1-2.2 2 19.8 19.8 0 0 1-8.6-3.1 19.5 19.5 0 0 1-6-6A19.8 19.8 0 0 1 2.1 4.2 2 2 0 0 1 4.1 2h3a2 2 0 0 1 2 1.7c.1 1 .4 1.9.7 2.8a2 2 0 0 1-.5 2.1L8.1 9.9a16 16 0 0 0 6 6l1.3-1.3a2 2 0 0 1 2.1-.4c.9.3 1.8.6 2.8.7a2 2 0 0 1 1.7 2z"/></svg> Call (303) 824-3430</a><a class="btn" href="/contact/">Send us a message</a></p>
         </div>
       </div>
 
