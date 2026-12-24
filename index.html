@@ -107,7 +107,7 @@
     .gecko-peek{width:178px;height:auto;margin:0 auto -30px;position:relative;z-index:0;pointer-events:none;user-select:none}
     .hero-stack .quote-card{position:relative;z-index:1;margin:0;width:100%;max-width:680px;padding:36px 36px 30px;text-align:center;box-shadow:0 28px 80px rgba(3,20,40,.45)}
     .hero-stack .quote-card h2{font-size:clamp(26px,3.2vw,34px);margin-bottom:20px}
-    .hero-stack .quote-card h1{font-size:clamp(26px,3.2vw,34px);line-height:1.12;letter-spacing:-.01em;max-width:none;margin:0 0 20px;text-wrap:wrap}
+    .hero-stack .quote-card h1{font-size:clamp(26px,3.2vw,34px);line-height:1.12;letter-spacing:-.01em;max-width:none;margin:0 0 8px;text-wrap:wrap}
     .hero-stack .quote-card .hint{font-size:17px;margin-bottom:22px}
     .hero-stack .zip-form input{font-size:22px;padding:18px 16px;text-align:center}
     .hero-stack .zip-form button{font-size:19px;padding:18px 28px}
@@ -413,16 +413,17 @@
       <img class="gecko-peek" src="images/gecko.png" alt="The GEICO Gecko" width="360" height="435" fetchpriority="high">
       <div class="quote-card">
         <h1>Start your GEICO quote</h1>
+        <p class="hint">Enter your ZIP code and we'll take you straight to your GEICO quote.</p>
         <form class="zip-form" id="zip-form" action="https://sales.geico.com/" method="get" autocomplete="postal-code" novalidate>
           <input type="text" name="POL_ratedZip5" id="zip" inputmode="numeric" pattern="[0-9]{5}" maxlength="5" placeholder="Enter ZIP code" aria-label="ZIP code" required>
           <button type="submit">Get My Quote →</button>
         </form>
         <p class="zip-error">Please enter a 5-digit ZIP code.</p>
-        <a class="g-rating" href="#reviews" aria-label="Rated 4.6 out of 5 on Google, from 228 reviews. Read what our clients say.">
+        <a class="g-rating" href="#reviews" aria-label="Rated 4.6 out of 5 on Google, from 230 reviews. Read what our clients say.">
           <svg class="g-logo" viewBox="0 0 48 48" aria-hidden="true"><path fill="#EA4335" d="M24 9.5c3.54 0 6.71 1.22 9.21 3.6l6.85-6.85C35.9 2.38 30.47 0 24 0 14.62 0 6.51 5.38 2.56 13.22l7.98 6.19C12.43 13.72 17.74 9.5 24 9.5z"/><path fill="#4285F4" d="M46.98 24.55c0-1.57-.15-3.09-.38-4.55H24v9.02h12.94c-.58 2.96-2.26 5.48-4.78 7.18l7.73 6c4.51-4.18 7.09-10.36 7.09-17.65z"/><path fill="#FBBC05" d="M10.53 28.59c-.48-1.45-.76-2.99-.76-4.59s.27-3.14.76-4.59l-7.98-6.19C.92 16.46 0 20.12 0 24c0 3.88.92 7.54 2.56 10.78l7.97-6.19z"/><path fill="#34A853" d="M24 48c6.48 0 11.93-2.13 15.89-5.81l-7.73-6c-2.15 1.45-4.92 2.3-8.16 2.3-6.26 0-11.57-4.22-13.47-9.91l-7.98 6.19C6.51 42.62 14.62 48 24 48z"/></svg>
           <b>4.6</b>
           <span class="g-stars" aria-hidden="true"></span>
-          <span class="g-count">228 Google reviews</span>
+          <span class="g-count">230 Google reviews</span>
         </a>
         <ul class="callouts" aria-label="Why quote with us">
           <li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/><path d="m9 12 2 2 4-4"/></svg><span>Exclusive GEICO Agency</span></li>
@@ -687,6 +688,7 @@
 
   // "Taking you to GEICO" screen. It shows as soon as a valid ZIP is submitted and stays until GEICO's page replaces this one.
   var HANDOFF_MIN_MS = 1200;
+  var AUTO_START_MS = 400; // pause between the fifth ZIP digit and the automatic start
   function showHandoff(zip) {
     var o = document.getElementById('handoff'); if (!o) return;
     var z = document.getElementById('handoff-zip'); if (z) z.textContent = zip;
@@ -706,10 +708,11 @@
     var err = form.parentNode.querySelector('.zip-error');
     form.addEventListener('submit', function (ev) {
       ev.preventDefault();
+      var btn = form.querySelector('button');
+      if (btn && btn.disabled) return; // already on its way (auto-start and a click can arrive together)
       var zip = (input.value || '').replace(/\D/g, '').slice(0, 5);
       if (zip.length !== 5) { if (err) err.style.display = 'block'; input.focus(); return; }
       if (err) err.style.display = 'none';
-      var btn = form.querySelector('button');
       if (btn) { btn.disabled = true; btn.setAttribute('data-label', btn.textContent); btn.textContent = 'Opening your GEICO quote…'; }
       showHandoff(zip);
       var url = GEICO_QUOTE_URL.replace('{ZIP}', encodeURIComponent(zip));
@@ -720,6 +723,19 @@
         // The "Taking you to GEICO" screen stays up for HANDOFF_MIN_MS in total, which also gives the signals time to leave the browser.
         setTimeout(function () { window.location.href = url; }, Math.max(0, HANDOFF_MIN_MS - (Date.now() - started)));
       });
+    });
+
+    // Auto-start (John, 2026-12-24): once five digits are in the box the quote starts by itself, no button click needed.
+    // A short pause lets the visitor see the fifth digit; changing the box during the pause cancels it.
+    var autoTimer = null;
+    input.addEventListener('input', function () {
+      if (autoTimer) { clearTimeout(autoTimer); autoTimer = null; }
+      if (!/^\d{5}$/.test((input.value || '').replace(/\s/g, ''))) return;
+      autoTimer = setTimeout(function () {
+        autoTimer = null;
+        if (typeof form.requestSubmit === 'function') { form.requestSubmit(); return; }
+        var e = document.createEvent('Event'); e.initEvent('submit', true, true); form.dispatchEvent(e);
+      }, AUTO_START_MS);
     });
   });
 
